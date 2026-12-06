@@ -1,0 +1,43 @@
+# Ficha para o catálogo de extensões do IngeTrazo.
+# Destino no pull request: extensions/igz_dynamic_sky.toml
+# Repositório do catálogo: https://github.com/ingelibre/ingetrazo-extensions
+#
+# Campos conferidos pelo robô do catálogo (tools/catalog.py):
+#   id         → ^[a-z][a-z0-9_]{1,47}$ (igual ao nome da pasta do plugin)
+#   version    → ^\d+(\.\d+){0,3}([.-]?[a-z0-9]+)?$
+#   license    → SPDX de licença livre que conviva com GPL-3.0
+#   download   → URL do .zip (com TAG, nunca «main») e sha256 dele
+#   ingetrazo  → versão do IngeTrazo com que o plugin foi testado
+#   tags       → 1 a 4 da lista fixa do catálogo
+#
+# Depois de qualquer alteração no código: rode `python tools/build_dist.py`,
+# publique o ZIP numa Release e atualize version, download e sha256 aqui.
+
+id = "igz_dynamic_sky"
+version = "1.0.0"
+author = "Ezequiel M. Rezende"
+author_url = "https://github.com/em-rezende"
+
+license = "GPL-3.0-or-later"
+repository = "https://github.com/em-rezende/Ingetrazo-igz-dynamic_sky"
+download = "https://github.com/em-rezende/Ingetrazo-igz-dynamic_sky/releases/download/v1.0.0/igz_dynamic_sky-1.0.0.zip"
+sha256 = "1f40a16c253d46150f368f3e97b65d7b19b7010072aeaf267bab715ad92064ea"
+
+ingetrazo = "0.6.3.2"
+screenshot = "igz_dynamic_sky.png"
+tags = ["rendering", "architecture"]
+
+[name]
+es = "Cielo Dinámico"
+en = "Dynamic Sky"
+pt = "Céu Dinâmico"
+
+[summary]
+es = "Cielo y suelo por hora del día, con temperatura de color Kelvin y modelos CIE (claro y cubierto), más un degradado propio de dos colores aplicado al estilo de la vista."
+en = "Time-of-day sky and ground presets with Kelvin colour temperature and CIE clear/overcast models, plus a custom two-colour gradient applied to the viewport style."
+pt = "Céu e solo por hora do dia, com temperatura de cor Kelvin e modelos CIE (claro e nublado), mais um degradado próprio de duas cores aplicado ao estilo da viewport."
+
+[description]
+es = "Ajusta el cielo y el suelo de la vista desde un panel lateral acoplable: presets por hora (amanecer, mañana, mediodía, tarde, atardecer y noche) o una hora HH:MM convertida a temperatura de color correlacionada (2000 K–9000 K), modelos CIE de cielo claro y cubierto, y un degradado personalizado con colores propios de cenit y horizonte. El cielo puede ser sólido, degradado o ninguno; el suelo puede modularse con las horas de luz o aplicarse en un color fijo de referencia. Con «Update style» activo, los cambios incrementan la versión de la escena para que el viewport los repinte, y el panel muestra una vista previa en vivo del degradado, la hora y la temperatura."
+en = "Sets the viewport sky and ground from a dockable side panel: time-of-day presets (dawn, morning, noon, afternoon, dusk and night) or a custom HH:MM time converted to correlated colour temperature (2000 K–9000 K), CIE clear-sky and overcast-sky models, and a custom gradient with your own zenith and horizon colours. The sky can be solid, a gradient or none; the ground can follow daylight hours or be applied as a fixed reference colour. With «Update style» on, every change bumps the scene version so the viewport repaints, and the panel shows a live preview of the gradient, the time and the temperature."
+pt = "Ajusta o céu e o solo da viewport a partir de um painel lateral acoplável: presets por hora (amanhecer, manhã, meio-dia, tarde, entardecer e noite) ou uma hora HH:MM convertida em temperatura de cor correlacionada (2000 K–9000 K), modelos CIE de céu claro e nublado, e um degradado próprio com cores de zênite e horizonte. O céu pode ser sólido, degradado ou nenhum; o solo pode acompanhar as horas de luz ou ser aplicado numa cor de referência fixa. Com «Update style» ligado, cada mudança incrementa a versão da cena para a viewport repintar, e o painel mostra uma prévia ao vivo do degradado, da hora e da temperatura."
