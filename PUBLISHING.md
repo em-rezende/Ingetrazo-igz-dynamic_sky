@@ -9,10 +9,14 @@ aparecer em <https://ingetrazo.com/extensiones> (o catálogo
 - as regras do catálogo: `TEMPLATE.toml`, `README.md` e `tools/catalog.py` de
   <https://github.com/ingelibre/ingetrazo-extensions>
 
-> **Estado:** projeto preparado localmente (pacote, ficha, guia e commit
-> inicial). O envio para <https://github.com/em-rezende/Ingetrazo-igz-dynamic_sky>
-> (push, tag, Release) e o pull request no catálogo **aguardam a sua
-> autorização**.
+> **Estado em 2026-12-05:** repositório, `main`, tag `v1.0.0` e Release (com o
+> ZIP) publicados em
+> <https://github.com/em-rezende/Ingetrazo-igz-dynamic_sky>; a verificação real
+> do catálogo (`tools/catalog.py check`) respondeu `All good.`
+>
+> **Pull request aberto:**
+> <https://github.com/ingelibre/ingetrazo-extensions/pull/569> — check `check`
+> aprovado, PR `MERGEABLE` / `CLEAN`; aguardando a revisão de um mantenedor.
 
 ---
 
@@ -36,7 +40,7 @@ sistema.
 
 ---
 
-## 1. Publicar este repositório no GitHub
+## 1. Publicar este repositório no GitHub — **feito**
 
 O repositório <https://github.com/em-rezende/Ingetrazo-igz-dynamic_sky> já
 existe, público e vazio, com descrição preenchida. O remoto `origin` está
@@ -57,7 +61,7 @@ git commit --amend --reset-author --no-edit
 
 ---
 
-## 2. Gerar o arquivo de distribuição
+## 2. Gerar o arquivo de distribuição — **feito**
 
 ```powershell
 python tools/build_dist.py
@@ -79,7 +83,7 @@ repositório, só para a Release (é de lá que o catálogo o baixa).
 
 ---
 
-## 3. Criar a tag `v1.0.0` e a Release com o ZIP
+## 3. Criar a tag `v1.0.0` e a Release com o ZIP — **feito**
 
 O catálogo baixa o arquivo de uma URL **com tag** (nunca de `main`), então a
 Release é o passo que dá endereço fixo ao pacote.
@@ -115,7 +119,7 @@ certutil -hashfile igz_dynamic_sky-1.0.0.zip SHA256
 
 ---
 
-## 4. Conferir a ficha do catálogo
+## 4. Conferir a ficha do catálogo — **feito**
 
 ```powershell
 python tools/check_entry.py
@@ -149,7 +153,7 @@ mostra).
 
 ---
 
-## 5. Abrir o pull request no catálogo — **aguardando a sua autorização**
+## 5. Abrir o pull request no catálogo — **aberto: [#569](https://github.com/ingelibre/ingetrazo-extensions/pull/569)**
 
 1. Fork: <https://github.com/ingelibre/ingetrazo-extensions> (a conta
    `em-rezende` já tem o fork `ingetrazo-extensions-igz-sunpath`; crie o
@@ -246,15 +250,15 @@ catálogo e o nome da pasta que o IngeTrazo instala em
 - [x] `python tools/build_dist.py` rodado; ZIP com 17 arquivos (< 5 MB).
 - [x] `python tools/check_entry.py` termina com `OK`.
 - [x] Ponto de entrada `setup(app)` no `__init__.py` do pacote.
-- [ ] Repositório público recebeu o `git push` (`main`).
-- [ ] Tag `v1.0.0` criada e Release publicada com o ZIP anexado.
-- [ ] `sha256` do asset publicado igual ao da ficha (`certutil -hashfile`).
-- [ ] `ingetrazo` na ficha é a versão em que o plugin foi realmente testado
+- [x] Repositório público recebeu o `git push` (`main`).
+- [x] Tag `v1.0.0` criada e Release publicada com o ZIP anexado.
+- [x] `sha256` do asset publicado igual ao da ficha (`certutil -hashfile`).
+- [x] `ingetrazo` na ficha é a versão em que o plugin foi realmente testado
       (`0.6.3.2`).
-- [ ] `tools/catalog.py check` (o robô do catálogo) termina com `All good.`
-- [ ] Fork do catálogo com `extensions/igz_dynamic_sky.toml` e
-      `screenshots/igz_dynamic_sky.png`.
-- [ ] Pull request aberto (somente após a sua autorização).
+- [x] `tools/catalog.py check` (o robô do catálogo) termina com `All good.`
+- [x] Fork do catálogo com `extensions/igz_dynamic_sky.toml` e
+      `screenshots/igz_dynamic_sky.png` (branch `add-igz_dynamic_sky`).
+- [x] Pull request aberto: #569.
 
 
 
