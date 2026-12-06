@@ -130,5 +130,3 @@ The interface automatically adapts to the active IngeTrazo language using JSON t
 ## License
 
 This project is free software licensed under the **GNU General Public License v3.0 or later (GPL-3.0-or-later)**. See the `LICENSE` file for details.
-
-```

@@ -130,5 +130,3 @@ A interface acompanha automaticamente o idioma ativo do IngeTrazo por meio dos d
 ## Licença
 
 Este projeto é um software livre licenciado sob a **GNU General Public License v3.0 ou posterior (GPL-3.0-or-later)**. Consulte o arquivo `LICENSE` para mais detalhes.
-
-```
