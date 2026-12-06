@@ -33,7 +33,7 @@
 ## Directory Structure
 
 ```text
-igz_dynamic_sky/
+igz_dynamic_sky/            # the plugin itself: this folder is what you install
 ├── __init__.py
 ├── core/
 │   ├── __init__.py
@@ -43,17 +43,21 @@ igz_dynamic_sky/
 │   ├── __init__.py
 │   └── dynamic_sky.py
 ├── icons/
-│   └── ...
-├── locales/
-│   ├── en.json
-│   ├── pt-BR.json
-│   ├── es.json
-│   ├── it.json
-│   ├── de.json
-│   ├── fr.json
-│   └── zh.json
-└── screenshots/
-    └── igz_dynamic_sky.png
+│   ├── dynamic_sky.svg
+│   ├── dynamic_sky_light.svg
+│   ├── panel.svg
+│   └── panel_light.svg
+└── i18n/
+    ├── de.json
+    ├── en.json
+    ├── es.json
+    ├── fr.json
+    ├── it.json
+    ├── pt-BR.json
+    └── zh.json
+
+screenshots/                # repository material, not part of the plugin
+└── igz_dynamic_sky.png
 ```
 
 ---
@@ -101,7 +105,7 @@ igz_dynamic_sky/
 
 ## Localization
 
-The interface automatically adapts to the active IngeTrazo language using JSON translation dictionaries located in `locales/`:
+The interface automatically adapts to the active IngeTrazo language using JSON translation dictionaries located in `i18n/`:
 
 | Code | Language |
 | --- | --- |
@@ -118,8 +122,8 @@ The interface automatically adapts to the active IngeTrazo language using JSON t
 ## Developer & Attribution
 
 * **Author:** Ezequiel M. Rezende — **ARK-Z ARQUITETURA**
-* **Website:** [https://em-rezende.github.io](https://www.google.com/search?q=https://em-rezende.github.io)
-* **Email:** [emrezende@gmail.com](https://www.google.com/search?q=mailto%3Aemrezende%40gmail.com)
+* **Website:** <https://em-rezende.github.io>
+* **Email:** <emrezende@gmail.com>
 
 ---
 

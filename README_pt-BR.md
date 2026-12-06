@@ -33,7 +33,7 @@ O **Céu Dinâmico** é um plugin de código aberto para o **IngeTrazo** que adi
 ## Estrutura de Diretórios
 
 ```text
-igz_dynamic_sky/
+igz_dynamic_sky/            # o plugin em si: é esta pasta que você instala
 ├── __init__.py
 ├── core/
 │   ├── __init__.py
@@ -43,17 +43,21 @@ igz_dynamic_sky/
 │   ├── __init__.py
 │   └── dynamic_sky.py
 ├── icons/
-│   └── ...
-├── locales/
-│   ├── en.json
-│   ├── pt-BR.json
-│   ├── es.json
-│   ├── it.json
-│   ├── de.json
-│   ├── fr.json
-│   └── zh.json
-└── screenshots/
-    └── igz_dynamic_sky.png
+│   ├── dynamic_sky.svg
+│   ├── dynamic_sky_light.svg
+│   ├── panel.svg
+│   └── panel_light.svg
+└── i18n/
+    ├── de.json
+    ├── en.json
+    ├── es.json
+    ├── fr.json
+    ├── it.json
+    ├── pt-BR.json
+    └── zh.json
+
+screenshots/                # material do repositório, não faz parte do plugin
+└── igz_dynamic_sky.png
 ```
 
 ---
@@ -101,7 +105,7 @@ igz_dynamic_sky/
 
 ## Idiomas e Traduções
 
-A interface acompanha automaticamente o idioma ativo do IngeTrazo por meio dos dicionários JSON em `locales/`:
+A interface acompanha automaticamente o idioma ativo do IngeTrazo por meio dos dicionários JSON em `i18n/`:
 
 | Código | Idioma |
 | --- | --- |
@@ -118,8 +122,8 @@ A interface acompanha automaticamente o idioma ativo do IngeTrazo por meio dos d
 ## Desenvolvedor e Atribuição
 
 * **Autor:** Ezequiel M. Rezende — **ARK-Z ARQUITETURA**
-* **Site:** [https://em-rezende.github.io](https://www.google.com/search?q=https://em-rezende.github.io)
-* **E-mail:** [emrezende@gmail.com](https://www.google.com/search?q=mailto%3Aemrezende%40gmail.com)
+* **Site:** <https://em-rezende.github.io>
+* **E-mail:** <emrezende@gmail.com>
 
 ---
 
