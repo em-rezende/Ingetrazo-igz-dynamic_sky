@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 # =========================================================================
-# Plugin: igz_soapbubble
+# Plugin: igz_dynamic_sky
 # Arquivo: tools/build_dist.py
 # Descrição: Gera o arquivo de distribuição (ZIP) do plugin e imprime o
 #            SHA-256 que deve constar na ficha do catálogo
@@ -32,7 +32,7 @@ from pathlib import Path
 #: Nome da pasta do plugin: precisa ser igual ao `id` da ficha do catálogo.
 PLUGIN_DIR_NAME = "igz_dynamic_sky"
 #: Versão usada quando --version não é informado (igual à da ficha .toml).
-DEFAULT_VERSION = "1.0.0"
+DEFAULT_VERSION = "1.0.1"
 #: Repositório que hospeda o pacote (usado só para imprimir as URLs).
 REPOSITORY = "https://github.com/em-rezende/Ingetrazo-igz-dynamic_sky"
 
@@ -136,6 +136,10 @@ def verify(target: Path) -> None:
         problems.append(f"o ZIP tem {size} bytes; o catalogo aceita ate "
                         f"{MAX_DOWNLOAD_BYTES}")
 
+    if problems:
+        raise SystemExit("ZIP invalido para o catalogo:\n  - "
+                         + "\n  - ".join(problems))
+
 
 def sha256_of(path: Path) -> str:
     """Return the SHA-256 of a file, read in chunks."""
@@ -178,8 +182,3 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
-
-
-    if problems:
-        raise SystemExit("ZIP invalido para o catalogo:\n  - "
-                         + "\n  - ".join(problems))

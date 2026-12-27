@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 # =========================================================================
-# Plugin: igz_soapbubble
+# Plugin: igz_dynamic_sky
 # Arquivo: tools/check_entry.py
 # Descrição: Confere a ficha do catálogo (publish/extensions/
-#            igz_soapbubble.toml) com as MESMAS regras de
+#            igz_dynamic_sky.toml) com as MESMAS regras de
 #            tools/catalog.py do repositório ingelibre/ingetrazo-extensions,
 #            antes de abrir o pull request. Não baixa nada: use --offline
 #            when you already trust the fields.

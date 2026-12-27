@@ -6,9 +6,10 @@ from __future__ import annotations
 import importlib.util
 import os
 import sys
+import traceback
 import types
 
-from PySide6.QtCore import Qt, QEvent, QSettings, QSize
+from PySide6.QtCore import Qt, QEvent, QSettings, QTimer
 from PySide6.QtGui import QAction
 from PySide6.QtWidgets import QMessageBox, QToolBar, QTabBar
 
@@ -16,7 +17,7 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 
 KEY = "dynamic_sky"
 TITLE = "Dynamic Sky"
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 
 TOOLBAR_OBJECT_NAME = f"{KEY}_toolbar"
 
@@ -48,7 +49,11 @@ def _load_package(pkg_name, folder):
 _load_package("_dynamic_sky_core", "core")
 _load_package("_dynamic_sky_tools", "tools")
 
-from _dynamic_sky_core import tr, load_icon           # noqa: E402
+from _dynamic_sky_core import (           # noqa: E402
+    apply_icon_size,
+    load_icon,
+    tr,
+)
 from _dynamic_sky_core.panel import make_panel       # noqa: E402
 from _dynamic_sky_tools import ALL as TOOLS          # noqa: E402
 
@@ -115,23 +120,6 @@ def _area_from_name(name):
     }.get(name, Qt.TopToolBarArea)
 
 
-def _place_toolbar(window, toolbar):
-    try:
-        st = QSettings()
-        pos = st.value(SETTINGS_KEY_POS, "top", type=str)
-        visible = st.value(SETTINGS_KEY_VISIBLE, True, type=bool)
-        add_toolbar = getattr(window, "addToolBar", None)
-        if callable(add_toolbar):
-            add_toolbar(_area_from_name(pos), toolbar)
-        toolbar.setVisible(visible)
-        st.setValue(SETTINGS_KEY_PLACED, True)
-        _install_position_saver(window, toolbar, st)
-    except Exception:
-        add_toolbar = getattr(window, "addToolBar", None)
-        if callable(add_toolbar):
-            add_toolbar(Qt.TopToolBarArea, toolbar)
-
-
 def _install_position_saver(window, toolbar, settings):
     from PySide6.QtCore import QObject
 
@@ -163,6 +151,62 @@ def _install_position_saver(window, toolbar, settings):
     saver = _PositionSaver()
     toolbar.installEventFilter(saver)
     toolbar._dynamic_sky_saver = saver
+
+
+def _force_toolbar_visible(window, toolbar):
+    """Força a toolbar ao topo e reempacota se o IngeTrazo a tiver empurrado
+    para fora da janela (pos x/y fora do retângulo).
+    """
+    try:
+        add_toolbar = getattr(window, "addToolBar", None)
+        if callable(add_toolbar):
+            add_toolbar(Qt.TopToolBarArea, toolbar)
+        toolbar.setVisible(True)
+        toolbar.show()
+        toolbar.raise_()
+    except Exception:
+        traceback.print_exc()
+    for name in ("_pack_toolbars", "_wrap_toolbar_rows", "_place_new_toolbars"):
+        fn = getattr(window, name, None)
+        if callable(fn):
+            try:
+                fn()
+            except Exception:
+                pass
+
+
+def _place_toolbar(window, toolbar):
+    """Adiciona a toolbar ao topo, limpando a posição salva.
+
+    O IngeTrazo guarda a posição em ``plugins/dynamic_sky/toolbar_pos`` e às
+    vezes re-empacota toolbars em coordenadas fora da janela. Limpar a
+    posição + re-adicionar ao topo + reempacotar evita esse bug.
+    """
+    try:
+        st = QSettings()
+        st.remove(SETTINGS_KEY_POS)
+        st.setValue(SETTINGS_KEY_VISIBLE, True)
+        st.setValue(SETTINGS_KEY_PLACED, True)
+    except Exception:
+        pass
+
+    try:
+        add_toolbar = getattr(window, "addToolBar", None)
+        if callable(add_toolbar):
+            add_toolbar(Qt.TopToolBarArea, toolbar)
+        toolbar.setVisible(True)
+        toolbar.show()
+        toolbar.raise_()
+    except Exception:
+        traceback.print_exc()
+
+    QTimer.singleShot(0, lambda: _force_toolbar_visible(window, toolbar))
+    QTimer.singleShot(250, lambda: _force_toolbar_visible(window, toolbar))
+
+    try:
+        _install_position_saver(window, toolbar, QSettings())
+    except Exception:
+        pass
 
 
 _PANEL_DOCK = None
@@ -224,7 +268,18 @@ def setup(app) -> None:
     toolbar = QToolBar(tr(TITLE), window)
     toolbar.setObjectName(TOOLBAR_OBJECT_NAME)
     toolbar.setWindowTitle(tr(TITLE))
-    toolbar.setIconSize(QSize(20, 20))
+
+    # Tamanho oficial do IngeTrazo (Appearance ▸ Toolbar icons:
+    # Normal 24 px / Extra large 40 px), lido via views.icons.toolbar_icon_px().
+    apply_icon_size(toolbar)
+
+    # Reaplica quando o usuário muda a preferência em runtime.
+    def _sync_toolbar_icon_size(*_a, **_k):
+        apply_icon_size(toolbar)
+    try:
+        window.iconSizeChanged.connect(_sync_toolbar_icon_size)
+    except Exception:
+        pass
 
     submenu = None
     add_menu = getattr(app, "add_menu", None)

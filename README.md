@@ -4,8 +4,8 @@
 
 
 - **Author:** Ezequiel M. Rezende
-- **Date:** 2026-11-29
-- **Version:** 1.0.0
+- **Date:** 2026-12-27
+- **Version:** 1.0.1
 - **License:** [GPL-3.0-or-later](https://www.gnu.org/licenses/gpl-3.0.html)
   (same as IngeTrazo — see [LICENSE](https://github.com/ingelibre/ingetrazo/blob/main/LICENSE))
   
@@ -27,6 +27,7 @@
 * **Shadows Synchronization:** Reads the active time of day directly from the IngeTrazo **Shadows** panel when enabled in *Custom* mode.
 * **Live Sky Preview:** Displays a real-time gradient and ground preview inside the dockable side panel along with the active time, Kelvin color temperature, and rendering mode.
 * **Persistent Settings & Localization:** Automatically persists all panel settings and collapsible section states via `QSettings`, and includes localization files for 7 languages (`en`, `pt-BR`, `es`, `it`, `de`, `fr`, and `zh`).
+* **Theme-Aware Icons & Toolbar:** The icons are drawn from the bundled SVG with the colours of the IngeTrazo theme (*Icon line colour* and *Accent*), so a single `icons/*.svg` per icon is enough; the toolbar follows *Appearance ▸ Toolbar icons* (24 px / 40 px) and re-applies it when the preference changes.
 
 ---
 
@@ -44,9 +45,7 @@ igz_dynamic_sky/            # the plugin itself: this folder is what you install
 │   └── dynamic_sky.py
 ├── icons/
 │   ├── dynamic_sky.svg
-│   ├── dynamic_sky_light.svg
-│   ├── panel.svg
-│   └── panel_light.svg
+│   └── panel.svg
 └── i18n/
     ├── de.json
     ├── en.json

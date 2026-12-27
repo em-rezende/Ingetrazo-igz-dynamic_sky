@@ -4,8 +4,8 @@
 O **Céu Dinâmico** é um plugin de código aberto para o **IngeTrazo** que adiciona predefinições de cores de céu e solo conforme a hora do dia, modelos baseados em CIE e gradientes personalizados de duas cores diretamente ao estilo da viewport.
 
 - **Autor:** Ezequiel M. Rezende
-- **Data:** 2026-11-29
-- **Versão:** 1.0.0
+- **Data:** 2026-12-27
+- **Versão:** 1.0.1
 - **Licença:** [GPL-3.0-or-later](https://www.gnu.org/licenses/gpl-3.0.html)
   (a mesma do IngeTrazo — veja [LICENSE](https://github.com/ingelibre/ingetrazo/blob/main/LICENSE))
 
@@ -27,6 +27,7 @@ O **Céu Dinâmico** é um plugin de código aberto para o **IngeTrazo** que adi
 * **Sincronização com Sombras:** Lê a hora ativa diretamente do painel **Sombras** do IngeTrazo quando habilitado no modo *Personalizado*.
 * **Prévia ao Vivo do Céu:** Exibe uma prévia em tempo real do gradiente e da faixa do solo no painel lateral, acompanhada do horário ativo, temperatura em Kelvin e modo de exibição.
 * **Persistência de Estado e Internacionalização:** Salva automaticamente as configurações do painel e o estado das seções recolhíveis via `QSettings`, com arquivos de tradução para 7 idiomas (`en`, `pt-BR`, `es`, `it`, `de`, `fr` e `zh`).
+* **Ícones que seguem o tema e a barra de ferramentas:** Os ícones são desenhados a partir do SVG incluído usando as cores do tema do IngeTrazo (*Cor das linhas dos ícones* e *Cor de destaque*), por isso basta um `icons/*.svg` por ícone; a barra de ferramentas acompanha *Aparência ▸ Ícones da barra de ferramentas* (24 px / 40 px) e reaplica o tamanho quando a preferência muda.
 
 ---
 
@@ -44,9 +45,7 @@ igz_dynamic_sky/            # o plugin em si: é esta pasta que você instala
 │   └── dynamic_sky.py
 ├── icons/
 │   ├── dynamic_sky.svg
-│   ├── dynamic_sky_light.svg
-│   ├── panel.svg
-│   └── panel_light.svg
+│   └── panel.svg
 └── i18n/
     ├── de.json
     ├── en.json
