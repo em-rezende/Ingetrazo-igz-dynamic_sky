@@ -9,14 +9,18 @@ aparecer em <https://ingetrazo.com/extensiones> (o catálogo
 - as regras do catálogo: `TEMPLATE.toml`, `README.md` e `tools/catalog.py` de
   <https://github.com/ingelibre/ingetrazo-extensions>
 
-> **Estado em 2026-12-05:** repositório, `main`, tag `v1.0.0` e Release (com o
-> ZIP) publicados em
+> **Estado em 2026-12-27:** repositório, `main`, tags `v1.0.0` e `v1.0.1` e as
+> duas Releases publicados em
 > <https://github.com/em-rezende/Ingetrazo-igz-dynamic_sky>; a verificação real
 > do catálogo (`tools/catalog.py check`) respondeu `All good.`
 >
-> **Pull request aberto:**
-> <https://github.com/ingelibre/ingetrazo-extensions/pull/569> — check `check`
-> aprovado, PR `MERGEABLE` / `CLEAN`; aguardando a revisão de um mantenedor.
+> **1.0.0 — pull request [#569](https://github.com/ingelibre/ingetrazo-extensions/pull/569):**
+> aprovado e **integrado**; a ficha `extensions/igz_dynamic_sky.toml` está no
+> catálogo desde 2026-12-06.
+>
+> **1.0.1 — pull request [#704](https://github.com/ingelibre/ingetrazo-extensions/pull/704):**
+> altera só a ficha e a captura; quando o check `check` passa, o robô publica
+> sozinho como «Comunidade».
 
 ---
 
@@ -24,27 +28,26 @@ aparecer em <https://ingetrazo.com/extensiones> (o catálogo
 
 | Item | Caminho | Observação |
 | :--- | :--- | :--- |
-| Pacote instalável | `dist/igz_dynamic_sky-1.0.0.zip` | uma pasta `igz_dynamic_sky/` com `__init__.py`, `core/`, `tools/`, `i18n/`, `icons/` |
+| Pacote instalável | `dist/igz_dynamic_sky-1.0.1.zip` | uma pasta `igz_dynamic_sky/` com 15 arquivos: `__init__.py`, `core/`, `tools/`, `i18n/`, `icons/` |
 | Gerador do pacote | `tools/build_dist.py` | build determinístico (LF, data e permissões fixas) + SHA-256 |
 | Ficha do catálogo | `publish/extensions/igz_dynamic_sky.toml` | `id`, `version`, `license`, `download`, `sha256`, `ingetrazo`, `tags`, `name`, `summary` e `description` em es/en/pt |
-| Captura para o catálogo | `screenshots/igz_dynamic_sky.png` | 1202×752, 175 KB (limite do catálogo: 600 KB) |
+| Captura para o catálogo | `screenshots/igz_dynamic_sky.png` | 1200×750, 185 KB (limite do catálogo: 600 KB) |
 | Conferência local | `tools/check_entry.py` | aplica as mesmas regras de `tools/catalog.py` antes do PR |
-| Repositório Git | `.git`, `.gitattributes`, `.gitignore` | commit inicial criado e remoto `origin` configurado (sem push) |
+| Repositório Git | `.git`, `.gitattributes`, `.gitignore` | remoto `origin` configurado; `main` e tags publicados |
 
-O código do plugin **não foi alterado**. O ponto de entrada exigido pelo
-catálogo já está no lugar: `igz_dynamic_sky/__init__.py` define
-`def setup(app)` no próprio arquivo raiz do pacote. O ZIP é gerado a partir do
-código, sem `__pycache__`/`.pyc` e com finais de linha LF (o mesmo que o Git
-guarda), para que o SHA-256 publicado possa ser reconstruído em qualquer
-sistema.
+O ponto de entrada exigido pelo catálogo já está no lugar:
+`igz_dynamic_sky/__init__.py` define `def setup(app)` no próprio arquivo raiz do
+pacote. O ZIP é gerado a partir do código, sem `__pycache__`/`.pyc` e com finais
+de linha LF (o mesmo que o Git guarda), para que o SHA-256 publicado possa ser
+reconstruído em qualquer sistema.
 
 ---
 
 ## 1. Publicar este repositório no GitHub — **feito**
 
-O repositório <https://github.com/em-rezende/Ingetrazo-igz-dynamic_sky> já
-existe, público e vazio, com descrição preenchida. O remoto `origin` está
-configurado neste clone; falta só o push (usa as suas credenciais/token):
+O repositório <https://github.com/em-rezende/Ingetrazo-igz-dynamic_sky> está
+público, com descrição preenchida. O remoto `origin` está configurado neste
+clone e o `main` já foi enviado (o push usa as suas credenciais/token):
 
 ```powershell
 git remote -v
@@ -70,8 +73,8 @@ python tools/build_dist.py
 Saída esperada (o SHA-256 é impresso e é o que vai na ficha):
 
 ```
-Pacote  : ...\dist\igz_dynamic_sky-1.0.0.zip
-Arquivos: 17   Tamanho: 28184 bytes
+Pacote  : ...\dist\igz_dynamic_sky-1.0.1.zip
+Arquivos: 15   Tamanho: 26470 bytes
 sha256  : <64 hexadecimais>
 ```
 
@@ -153,7 +156,11 @@ mostra).
 
 ---
 
-## 5. Abrir o pull request no catálogo — **aberto: [#569](https://github.com/ingelibre/ingetrazo-extensions/pull/569)**
+## 5. Pull request no catálogo — **integrada: [#569](https://github.com/ingelibre/ingetrazo-extensions/pull/569)** · atualização: [#704](https://github.com/ingelibre/ingetrazo-extensions/pull/704)
+
+A ficha da 1.0.0 foi aprovada e integrada em 2026-12-06. A atualização para a
+1.0.1 repetiu o mesmo caminho, num branch novo (`update-igz_dynamic_sky-1.0.1`)
+criado a partir do `upstream/main` do fork `ingetrazo-extensions-igz-sunpath`:
 
 1. Fork: <https://github.com/ingelibre/ingetrazo-extensions> (a conta
    `em-rezende` já tem o fork `ingetrazo-extensions-igz-sunpath`; crie o
@@ -167,53 +174,59 @@ mostra).
 
 3. **Não** altere `reviewed.toml` (é só dos mantenedores) e não toque em
    outras fichas.
-4. Abra o pull request para `main` com o corpo abaixo.
+4. Abra o pull request para `main` com o corpo abaixo (o mesmo que está em
+   `dist/PR_BODY.md`; o da 1.0.0 está no histórico da PR #569).
 
 ### Corpo do pull request (copie e cole)
 
 ```markdown
-- [x] One file `extensions/<id>.toml`, copied from `TEMPLATE.toml`
-- [x] `download` points at a **tag or commit**, not a branch
-- [x] I tested it with the IngeTrazo version in `ingetrazo`
-- [x] The licence in `license` is the one in my code
-- [x] I did **not** edit `reviewed.toml` (maintainers only)
+- [x] One file `extensions/<id>.toml`, copied from `TEMPLATE.toml` / Un archivo copiado de `TEMPLATE.toml`
+- [x] `download` points at a **tag or commit**, not a branch / apunta a una etiqueta o commit, no a una rama
+- [x] I tested it with the IngeTrazo version in `ingetrazo` (0.6.6) / La probé con la versión indicada
+- [x] The licence in `license` is the one in my code / La licencia es la de mi código
+- [x] I did **not** edit `reviewed.toml` (maintainers only) / No toqué `reviewed.toml`
 
-**What does it do?**
+**What does it do? / ¿Qué hace?**
 
-Adds **Dynamic Sky** (`igz_dynamic_sky`), a plugin by Ezequiel M. Rezende
-(GPL-3.0-or-later) that sets the viewport sky and ground from a dockable side
-panel:
+Updates **igz_dynamic_sky** (Dynamic Sky) from 1.0.0 to **1.0.1** — release:
+<https://github.com/em-rezende/Ingetrazo-igz-dynamic_sky/releases/tag/v1.0.1>
 
-- Time-of-day presets (dawn, morning, noon, afternoon, dusk, night) or a
-  custom `HH:MM` time converted to correlated colour temperature
-  (2000 K–9000 K).
-- CIE clear-sky and overcast-sky models, with zenith-to-horizon contrast and
-  ground chroma modulation.
-- A custom two-colour gradient (zenith + horizon) that overrides the
-  time-based sky; sky type can be solid, a gradient or none.
-- Dynamic or static ground from a reference colour, and an option to bump the
-  scene version so the viewport repaints.
-- Live preview in the panel (gradient, time and Kelvin), settings persisted in
-  `QSettings`, translations in `i18n/` for de, en, es, fr, it, pt-BR and zh,
-  and light/dark icons.
+- **Icons follow the IngeTrazo theme.** Each toolbar/panel icon is now drawn
+  from its SVG with `currentColor` and `__ACCENT__` replaced by the colours in
+  force — *Icon line colour* and *Accent* — so it matches the native icons in
+  Light and Dark. The `*_light.svg` variants are gone: `icons/` holds only
+  `dynamic_sky.svg` and `panel.svg`, and the package has 15 files instead of
+  17.
+- **Toolbar icon size** comes from `views.icons.toolbar_icon_px()` (Normal
+  24 px / Extra large 40 px, from *Appearance ▸ Toolbar icons*) and is
+  re-applied when the preference changes, instead of a hard-coded 20 px.
+- **Toolbar placement** is forced to the top and re-packed right after
+  start-up, so a stale `plugins/dynamic_sky/toolbar_pos` no longer leaves the
+  toolbar outside the window.
+- New screenshot (1200×750, 185 KB).
+- `ingetrazo` is now `0.6.6`, the version this release was tested with.
 
-The plugin is a Python package (`__init__.py` plus `core/`, `tools/`, `i18n/`,
-`icons/`) that exposes `setup(app)` in its `__init__.py`, adds a toolbar, a
-menu entry and a side panel; it installs from the single ZIP referenced by
-`download` (sha256 in the entry).
+`version = "1.0.1"`, `download` points at the `v1.0.1` tag asset and
+`sha256 = 9713d47e9e85d108f37735b528943e3bd37e8953911021007e71ca74c4eb92b4`.
+The ZIP is deterministic (LF line endings, fixed date and permissions) and
+holds one `igz_dynamic_sky/` folder with `setup(app)` in its `__init__.py`.
 
-**Does it use the network, run programs or delete files? Why?**
+No other entry is touched: only `extensions/igz_dynamic_sky.toml` and its
+screenshot changed.
+
+**Does it use the network, run programs or delete files? Why? / ¿Usa internet, ejecuta programas o borra archivos? ¿Por qué?**
 
 No. The plugin only works inside IngeTrazo: it reads the active style and the
-shadows time from the viewport, its own JSON translation files and icons, and
-writes the sky and ground colours through IngeTrazo's own style API (optionally
-bumping the scene version so the changes are repainted). It opens no sockets,
-starts no processes and never removes files. Its only imports are PySide6 and
-the application's own `core.i18n`.
+shadows time from the viewport, its own JSON translation files and SVG icons,
+and writes the sky and ground colours through IngeTrazo's own style API
+(optionally bumping the scene version so the changes are repainted). It opens
+no sockets, starts no processes and never removes files. Its only imports are
+PySide6, the application's own `core.i18n`, `views.theme` and `views.icons`
+(each wrapped in `try`, so the plugin still loads if they are missing).
 
 Repository: https://github.com/em-rezende/Ingetrazo-igz-dynamic_sky
-Release asset: https://github.com/em-rezende/Ingetrazo-igz-dynamic_sky/releases/download/v1.0.0/igz_dynamic_sky-1.0.0.zip
-Screenshot: `screenshots/igz_dynamic_sky.png` (1202×752, 175 KB)
+Release asset: https://github.com/em-rezende/Ingetrazo-igz-dynamic_sky/releases/download/v1.0.1/igz_dynamic_sky-1.0.1.zip
+Screenshot: `screenshots/igz_dynamic_sky.png` (1200×750, 185 KB)
 ```
 
 Depois do envio:
@@ -233,7 +246,7 @@ Depois do envio:
 1. Altere `VERSION` em `igz_dynamic_sky/__init__.py` e `version` em
    `publish/extensions/igz_dynamic_sky.toml`, e rode
    `python tools/build_dist.py --version <nova>`.
-2. Publique o novo ZIP numa Release com a nova tag (ex.: `v1.0.1`).
+2. Publique o novo ZIP numa Release com a nova tag (ex.: `v1.0.2`).
 3. Atualize na ficha `version`, `download` e `sha256` com o que o script
    imprimiu; rode `python tools/check_entry.py`.
 4. Abra uma nova PR no catálogo mudando **somente** a sua ficha (e a captura,
@@ -247,18 +260,19 @@ catálogo e o nome da pasta que o IngeTrazo instala em
 
 ## Checklist final
 
-- [x] `python tools/build_dist.py` rodado; ZIP com 17 arquivos (< 5 MB).
+- [x] `python tools/build_dist.py` rodado; ZIP com 15 arquivos (< 5 MB).
 - [x] `python tools/check_entry.py` termina com `OK`.
 - [x] Ponto de entrada `setup(app)` no `__init__.py` do pacote.
 - [x] Repositório público recebeu o `git push` (`main`).
-- [x] Tag `v1.0.0` criada e Release publicada com o ZIP anexado.
+- [x] Tags `v1.0.0` e `v1.0.1` criadas, com as Releases e os ZIPs anexados.
 - [x] `sha256` do asset publicado igual ao da ficha (`certutil -hashfile`).
 - [x] `ingetrazo` na ficha é a versão em que o plugin foi realmente testado
-      (`0.6.3.2`).
+      (`0.6.6` na 1.0.1).
 - [x] `tools/catalog.py check` (o robô do catálogo) termina com `All good.`
 - [x] Fork do catálogo com `extensions/igz_dynamic_sky.toml` e
-      `screenshots/igz_dynamic_sky.png` (branch `add-igz_dynamic_sky`).
-- [x] Pull request aberto: #569.
+      `screenshots/igz_dynamic_sky.png` (branches `add-igz_dynamic_sky` e
+      `update-igz_dynamic_sky-1.0.1`).
+- [x] Pull requests: #569 (integrada) e #704 (atualização para 1.0.1).
 
 
 
